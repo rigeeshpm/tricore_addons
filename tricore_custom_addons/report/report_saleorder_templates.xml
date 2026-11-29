@@ -178,8 +178,9 @@
             </td>
         </xpath>
         <xpath expr="//td[@name='td_product_subtotal']" position="replace">
-            <td name="td_remarks" class="text-end">
-                <span t-out="line.product_uom_qty*line.price_unit" />
+            <td name="td_subtotal" class="text-end">
+                 <span t-out="line.product_uom_qty * line.price_unit"
+              t-options='{"widget": "monetary", "display_currency": line.currency_id}'/>
             </td>
         </xpath>
 
