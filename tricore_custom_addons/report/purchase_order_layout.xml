@@ -131,6 +131,11 @@
                 </tr>
             </thead>
         </xpath>
+        <xpath expr="//td[@id='product']" position="replace">
+            <td id="product"  class="text-start">
+                <span t-out="line._compute_label_without_default_code()"/>
+            </td>
+        </xpath>
         <xpath expr="//td[@id='product']" position="before">
             <td name="si_no" t-att-style="padding_style">
                 <t t-set="line_index" t-value="line_index+1"/>
