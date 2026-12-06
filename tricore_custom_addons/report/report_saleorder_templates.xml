@@ -169,7 +169,11 @@
         <xpath expr="//td[@name='td_product_name']"
                position="replace">
              <td name="td_section_name" style="text-align:left;line-height: 1.5;">
-                <t t-out="line._compute_label_without_default_code()"/>
+                 <t t-if="doc.state=='draft'">
+                     <span t-if="line.name" t-field="line.name"/>
+                     <span t-else="line.product_id" t-field="line.product_id.name"/>
+                 </t>
+                <t t-else="" t-out="line._compute_label_without_default_code()"/>
              </td>
         </xpath>
         <xpath expr="//td[@name='td_product_priceunit']" position="before">
