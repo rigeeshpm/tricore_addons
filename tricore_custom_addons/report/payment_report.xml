@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_payment_receipt_document_inherit" inherit_id="account.report_payment_receipt_document">
+            <xpath expr="//t[@t-call='web.external_layout']"
+                   position="attributes">
+                 <attribute name="t-call">tricore_custom_addons.custom_external_layout_header</attribute>
+            </xpath>
+    </template>
+</odoo>

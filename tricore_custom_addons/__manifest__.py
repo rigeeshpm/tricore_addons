@@ -12,6 +12,7 @@
               "report/report_saleorder_templates.xml",
               "report/purchase_order_layout.xml",
               "report/payment_voucher_report.xml",
+              "report/payment_report.xml",
               "report/receipt_voucher_report.xml",
               "views/payment_voucher_mixin.xml",
               "views/receipt_voucher.xml",
