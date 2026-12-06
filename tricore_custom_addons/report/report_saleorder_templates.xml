@@ -219,6 +219,23 @@
                                <strong>Payment Terms: </strong> <span t-field="doc.payment_term_id.name"/>
                            </span>
                         </div>
+                        <div t-if="doc.state == 'draft'" style="border-top:1px solid black;
+                                    padding:10px; min-height:100px;">
+                           <div class="row">
+                               <div class="col-3">
+                                    <strong>Bank details: </strong>
+                               </div>
+                               <div class="col-9">
+                                   <t t-set="company_bank_accounts" t-value="doc.company_id.partner_id.bank_ids.filtered(lambda b: not b.company_id or b.company_id == doc.company_id)"/>
+                                   <t t-if="company_bank_accounts">
+                                        <span  t-field="company_bank_accounts[0].holder_name"/><br/>
+                                        <span  t-field="company_bank_accounts[0].bank_name"/><br/>
+                                       <span  t-field="company_bank_accounts[0].account_number"/><br/>
+                                        <span  t-field="company_bank_accounts[0].iban"/>
+                                   </t>
+                               </div>
+                           </div>
+                        </div>
                     </td>
                     <td style="width:34%; vertical-align:top;
                                padding:0;">
