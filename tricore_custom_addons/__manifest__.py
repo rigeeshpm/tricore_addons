@@ -20,6 +20,7 @@
               "views/res_partner_views.xml",
               "views/sale_order_views.xml",
               "views/stock_picking.xml",
+              "views/account_move.xml",
               ],
     'assets': {
         'web.report_assets_common': [
