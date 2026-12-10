@@ -8,7 +8,7 @@
             <xpath expr="//field[@name='partner_id']" position="replace">
                 <field name="partner_id" widget="res_partner_many2one" nolabel="1"
                                             context="{
-                                            'res_partner_search_mode': (context.get('default_move_type', 'entry') in ('out_invoice', 'out_refund', 'out_receipt') and 'customer') or (context.get('default_move_type', 'entry') in ('in_invoice', 'in_refund', 'in_receipt') and 'supplier') or False,
+                                            'res_partner_search_mode': (context.get('default_move_type', 'entry') in ('in_invoice', 'in_refund', 'in_receipt') and 'supplier'),
                                             'show_address': 1, 'default_is_company': True, 'show_identifier': True}"
                                             options='{"no_quick_create": True}'
                                             default_focus="1"
@@ -18,7 +18,7 @@
                                             readonly="state != 'draft'"/>
                 <field name="partner_id" widget="res_partner_many2one" nolabel="1"
                                             context="{
-                                            'res_partner_search_mode': (context.get('default_move_type', 'entry') in ('out_invoice', 'out_refund', 'out_receipt') and 'customer') or (context.get('default_move_type', 'entry') in ('in_invoice', 'in_refund', 'in_receipt') and 'supplier') or False,
+                                            'res_partner_search_mode': (context.get('default_move_type', 'entry') in ('out_invoice', 'out_refund', 'out_receipt') and 'customer'),
                                             'show_address': 1, 'default_is_company': True, 'show_identifier': True}"
                                             options='{"no_quick_create": True}'
                                             default_focus="1"

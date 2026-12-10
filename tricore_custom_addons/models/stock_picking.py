@@ -18,3 +18,4 @@ class StockMoveLine(models.Model):
     _inherit = "stock.move.line"
 
     remarks = fields.Text()
+

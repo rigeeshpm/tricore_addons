@@ -5,6 +5,17 @@
         <field name="model">stock.picking</field>
         <field name="inherit_id" ref="stock.view_picking_form"></field>
         <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="replace">
+                <field name="partner_id" nolabel="1" readonly="state in ['cancel', 'done']" placeholder="e.g. Lumber Inc"
+                        domain="[('customer_rank','>',0)]"
+                         invisible="picking_type_code != 'outgoing'"/>
+                <field name="partner_id" nolabel="1" readonly="state in ['cancel', 'done']" placeholder="e.g. Lumber Inc"
+                       domain="[('supplier_rank','>',0)]"
+                       invisible="picking_type_code != 'incoming'"/>
+                 <field name="partner_id" nolabel="1" readonly="state in ['cancel', 'done']" placeholder="e.g. Lumber Inc"
+                        invisible="picking_type_code in ['incoming', 'outgoing']"/>
+
+            </xpath>
             <xpath expr="//field[@name='origin']" position="after">
                 <field name="incoterm_id"/>
                 <field name="incoterm_location"/>
